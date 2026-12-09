@@ -11,6 +11,7 @@ import {
   BackgroundPicker, DownloadButton, ErrorState, Field, FileFacts, ImagePreview, Notice, Panel, ProcessingStatus, ToggleGroup,
 } from "@/components/tools/parts";
 import { useImageInput } from "@/hooks/use-image-input";
+import { usePresetParams } from "@/hooks/use-preset-params";
 import { runTarget } from "@/lib/image/run";
 import type { TargetOutcome } from "@/lib/image/pipeline";
 import { formatInfo, type OutputFormat } from "@/lib/image/formats";
@@ -54,6 +55,13 @@ export function ImageToKbTool({ initialMaxKb = 50, initialMinKb, initialWidth, i
   const [attempt, setAttempt] = useState(0);
   const [jobError, setJobError] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
+  const presetLabel = usePresetParams((p) => {
+    if (p.maxKb) setTargetKb(String(p.maxKb));
+    if (p.minKb) setMinKb(String(p.minKb));
+    if (p.width) setWidth(String(p.width));
+    if (p.height) setHeight(String(p.height));
+    if (p.width && p.height) setKeepAspect(false);
+  });
 
   const info = formatInfo(format);
   const needsBackground = !!image?.hasAlpha && !info.alpha;
@@ -123,9 +131,16 @@ export function ImageToKbTool({ initialMaxKb = 50, initialMinKb, initialWidth, i
     setJobError(null);
   }
 
+  const presetBanner = presetLabel ? (
+    <Notice tone="info">
+      Settings loaded from preset: <strong>{presetLabel}</strong>. Requirements can change, so check the official notification too.
+    </Notice>
+  ) : null;
+
   if (!image) {
     return (
       <div className="space-y-3">
+        {presetBanner}
         <Dropzone accept={IMAGE_KINDS} onFiles={load} disabled={loading} hint="JPG, PNG or WebP photo or scan, up to 25 MB" />
         {loading && <ProcessingStatus label="Reading image…" />}
         {error && <ErrorState message={error} />}
@@ -139,6 +154,8 @@ export function ImageToKbTool({ initialMaxKb = 50, initialMinKb, initialWidth, i
   const resized = result ? result.dimensions.width !== (resolveSize(image, { width: Number(width) || null, height: Number(height) || null, keepAspect }).width) : false;
 
   return (
+    <div className="space-y-4">
+      {presetBanner}
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <Panel title="Requirements">
         <form
@@ -280,6 +297,7 @@ export function ImageToKbTool({ initialMaxKb = 50, initialMinKb, initialWidth, i
           )}
         </div>
       </Panel>
+    </div>
     </div>
   );
 }

@@ -13,6 +13,7 @@ import {
 } from "@/components/tools/parts";
 import { CropSelector } from "@/components/tools/crop-selector";
 import { useImageInput } from "@/hooks/use-image-input";
+import { usePresetParams } from "@/hooks/use-preset-params";
 import { renderImage } from "@/lib/image/pipeline";
 import { runRender, runTarget } from "@/lib/image/run";
 import { drawImageTo, get2d } from "@/lib/image/draw";
@@ -42,6 +43,11 @@ export function SignatureResizerTool() {
   const [jobError, setJobError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
+  const presetLabel = usePresetParams((p) => {
+    if (p.width) setWidth(String(p.width));
+    if (p.height) setHeight(String(p.height));
+    if (p.maxKb) setTargetKb(String(p.maxKb));
+  });
 
   useEffect(() => {
     if (!image) return;
@@ -146,9 +152,16 @@ export function SignatureResizerTool() {
     setNote(null);
   }
 
+  const presetBanner = presetLabel ? (
+    <Notice tone="info">
+      Settings loaded from preset: <strong>{presetLabel}</strong>. Requirements can change, so check the official notification too.
+    </Notice>
+  ) : null;
+
   if (!image) {
     return (
       <div className="space-y-3">
+        {presetBanner}
         <Dropzone accept={IMAGE_KINDS} onFiles={load} disabled={loading} hint="Photo or scan of your signature: JPG, PNG or WebP" />
         {loading && <ProcessingStatus label="Reading image…" />}
         {error && <ErrorState message={error} />}
@@ -157,6 +170,8 @@ export function SignatureResizerTool() {
   }
 
   return (
+    <div className="space-y-4">
+      {presetBanner}
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <Panel title="1. Crop">
         <div className="space-y-4">
@@ -243,6 +258,7 @@ export function SignatureResizerTool() {
           )}
         </form>
       </Panel>
+    </div>
     </div>
   );
 }
