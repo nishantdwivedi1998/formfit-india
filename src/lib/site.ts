@@ -12,7 +12,7 @@ export const siteConfig = {
   contactEmail: "",
   // Google Search Console "HTML tag" verification code (only the content value).
   // Leave empty to skip the meta tag.
-  googleSiteVerification: "",
+  googleSiteVerification: "_F_Ia5ls1N3YFDGe5P5by4QgjkDyen7YRaRog2EuRUA",
 } as const;
 
 /** Absolute URL for a route, e.g. absoluteUrl("/tools/pdf-merge/"). */
