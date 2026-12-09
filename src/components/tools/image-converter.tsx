@@ -47,7 +47,10 @@ export function ImageConverterTool() {
     const { accepted, errors } = await intakeFiles(files, IMAGE_KINDS, LIMITS.maxImages, items.length);
     setIntakeErrors(errors);
     if (accepted.length) {
-      setItems((list) => [...list, ...accepted.map((v) => ({ id: crypto.randomUUID(), file: v.file, kind: v.kind, status: "queued" as const }))]);
+      setItems((list) => [
+        ...list,
+        ...accepted.map((v) => ({ id: crypto.randomUUID(), file: v.file, kind: v.kind, status: "queued" as const })),
+      ]);
       track(SLUG, "file_selected");
     }
   }
@@ -91,7 +94,9 @@ export function ImageConverterTool() {
 
   function settingsChanged() {
     // outputs no longer match the settings, so they need converting again
-    setItems((list) => list.map((it) => (it.status === "done" ? { ...it, status: "queued", output: undefined, outputName: undefined } : it)));
+    setItems((list) =>
+      list.map((it) => (it.status === "done" ? { ...it, status: "queued", output: undefined, outputName: undefined } : it)),
+    );
   }
 
   async function downloadAll() {
@@ -120,11 +125,22 @@ export function ImageConverterTool() {
               setFormat(v);
               settingsChanged();
             }}
-            options={[{ value: "png", label: "PNG" }, { value: "jpeg", label: "JPG" }, { value: "webp", label: "WebP" }]}
+            options={[
+              { value: "png", label: "PNG" },
+              { value: "jpeg", label: "JPG" },
+              { value: "webp", label: "WebP" },
+            ]}
           />
           {info.lossy && (
             <Field label={"Quality: " + quality + "%"}>
-              <Slider aria-label="Quality" min={10} max={100} value={[quality]} onValueChange={(v) => setQuality(v[0])} onValueCommit={settingsChanged} />
+              <Slider
+                aria-label="Quality"
+                min={10}
+                max={100}
+                value={[quality]}
+                onValueChange={(v) => setQuality(v[0])}
+                onValueCommit={settingsChanged}
+              />
             </Field>
           )}
           {info.alpha ? (
@@ -144,7 +160,14 @@ export function ImageConverterTool() {
 
       <Panel title="Files">
         <div className="space-y-4">
-          <Dropzone accept={IMAGE_KINDS} multiple onFiles={addFiles} disabled={busy} compact={items.length > 0} hint={"JPG, PNG or WebP · up to " + LIMITS.maxImages + " files"} />
+          <Dropzone
+            accept={IMAGE_KINDS}
+            multiple
+            onFiles={addFiles}
+            disabled={busy}
+            compact={items.length > 0}
+            hint={"JPG, PNG or WebP · up to " + LIMITS.maxImages + " files"}
+          />
           {intakeErrors.map((e) => (
             <ErrorState key={e} message={e} />
           ))}
@@ -178,13 +201,22 @@ export function ImageConverterTool() {
                   </Button>
                 ) : (
                   <Button size="lg" onClick={() => start()} disabled={pendingCount === 0}>
-                    <Play aria-hidden /> Convert {pendingCount > 0 ? pendingCount + " file" + (pendingCount > 1 ? "s" : "") : ""} to {info.label}
+                    <Play aria-hidden /> Convert {pendingCount > 0 ? pendingCount + " file" + (pendingCount > 1 ? "s" : "") : ""} to{" "}
+                    {info.label}
                   </Button>
                 )}
                 <Button size="lg" variant="secondary" onClick={downloadAll} disabled={busy || doneCount === 0}>
                   <FileArchive aria-hidden /> Download all as ZIP
                 </Button>
-                <Button size="lg" variant="ghost" onClick={() => { controller.current?.abort(); setItems([]); setIntakeErrors([]); }}>
+                <Button
+                  size="lg"
+                  variant="ghost"
+                  onClick={() => {
+                    controller.current?.abort();
+                    setItems([]);
+                    setIntakeErrors([]);
+                  }}
+                >
                   <Trash2 aria-hidden /> Clear all files
                 </Button>
               </div>

@@ -7,7 +7,17 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import {
-  BackgroundPicker, DownloadButton, ErrorState, Field, FileFacts, ImagePreview, Notice, Panel, ProcessingStatus, SizeComparison, ToggleGroup,
+  BackgroundPicker,
+  DownloadButton,
+  ErrorState,
+  Field,
+  FileFacts,
+  ImagePreview,
+  Notice,
+  Panel,
+  ProcessingStatus,
+  SizeComparison,
+  ToggleGroup,
 } from "@/components/tools/parts";
 import { useImageInput } from "@/hooks/use-image-input";
 import { runRender } from "@/lib/image/run";
@@ -127,15 +137,33 @@ export function ImageCompressorTool() {
               </Field>
             </>
           ) : (
-            <Notice tone="info">PNG is lossless, so there is no quality setting. To make a PNG smaller, reduce its width or switch to JPG or WebP.</Notice>
+            <Notice tone="info">
+              PNG is lossless, so there is no quality setting. To make a PNG smaller, reduce its width or switch to JPG or WebP.
+            </Notice>
           )}
 
-          <Field label="Maximum width (optional)" htmlFor="max-width" hint={"Leave empty to keep " + image.width + " px. Height follows the aspect ratio."}>
-            <Input id="max-width" inputMode="numeric" type="number" min={1} placeholder={String(image.width)} value={maxWidth} onChange={(e) => setMaxWidth(e.target.value)} />
+          <Field
+            label="Maximum width (optional)"
+            htmlFor="max-width"
+            hint={"Leave empty to keep " + image.width + " px. Height follows the aspect ratio."}
+          >
+            <Input
+              id="max-width"
+              inputMode="numeric"
+              type="number"
+              min={1}
+              placeholder={String(image.width)}
+              value={maxWidth}
+              onChange={(e) => setMaxWidth(e.target.value)}
+            />
           </Field>
 
           {needsBackground && (
-            <BackgroundPicker value={background} onChange={setBackground} reason={info.label + " doesn't support transparency. Choose the colour that will fill the transparent areas."} />
+            <BackgroundPicker
+              value={background}
+              onChange={setBackground}
+              reason={info.label + " doesn't support transparency. Choose the colour that will fill the transparent areas."}
+            />
           )}
 
           <Button variant="outline" onClick={startOver}>
@@ -154,10 +182,16 @@ export function ImageCompressorTool() {
               <SizeComparison before={image.file.size} after={output.size} />
               {larger && (
                 <Notice tone="warning">
-                  This output is not smaller than your original. The image may already be well compressed. Try a lower quality, a smaller width, or keep your original file.
+                  This output is not smaller than your original. The image may already be well compressed. Try a lower quality, a smaller
+                  width, or keep your original file.
                 </Notice>
               )}
-              <DownloadButton blob={output} filename={stripExtension(image.file.name) + "-compressed" + info.ext} tool={SLUG} className="w-full sm:w-auto" />
+              <DownloadButton
+                blob={output}
+                filename={stripExtension(image.file.name) + "-compressed" + info.ext}
+                tool={SLUG}
+                className="w-full sm:w-auto"
+              />
             </>
           )}
         </div>

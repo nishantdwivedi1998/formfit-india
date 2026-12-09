@@ -32,9 +32,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <Container className="py-10">
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-1">
-          <li><Link href="/" className="hover:text-primary hover:underline">Home</Link></li>
+          <li>
+            <Link href="/" className="hover:text-primary hover:underline">
+              Home
+            </Link>
+          </li>
           <ChevronRight className="size-3.5" aria-hidden />
-          <li><Link href="/guides/" className="hover:text-primary hover:underline">Guides</Link></li>
+          <li>
+            <Link href="/guides/" className="hover:text-primary hover:underline">
+              Guides
+            </Link>
+          </li>
         </ol>
       </nav>
       <div className="mt-4 grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -42,7 +50,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{guide.title}</h1>
           <p className="mt-3 text-lg text-slate-600">{guide.description}</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Updated <time dateTime={guide.updated}>{new Date(guide.updated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time>
+            Updated{" "}
+            <time dateTime={guide.updated}>
+              {new Date(guide.updated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
+            </time>
           </p>
           <div className="prose-content mt-6">{guide.body}</div>
           <section aria-labelledby="limits-title" className="mt-10 rounded-xl border border-amber-200 bg-amber-50 p-5">
@@ -50,20 +61,42 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <TriangleAlert className="size-4" aria-hidden /> Important limitations
             </h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-amber-950">
-              {guide.limitations.map((l) => <li key={l}>{l}</li>)}
+              {guide.limitations.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
               <li>Application requirements may change. Always verify the latest instructions on the official application portal.</li>
             </ul>
           </section>
         </article>
         <aside aria-labelledby="related-title">
-          <h2 id="related-title" className="text-lg font-semibold">Tools for this guide</h2>
+          <h2 id="related-title" className="text-lg font-semibold">
+            Tools for this guide
+          </h2>
           <ul className="mt-4 grid gap-3">
-            {guide.related.map((r) => <li key={r}><ToolCard tool={getTool(r)} /></li>)}
+            {guide.related.map((r) => (
+              <li key={r}>
+                <ToolCard tool={getTool(r)} />
+              </li>
+            ))}
           </ul>
         </aside>
       </div>
-      <JsonLd data={articleJsonLd({ title: guide.title, description: guide.description, path, datePublished: guide.published, dateModified: guide.updated })} />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides/" }, { name: guide.title, path }])} />
+      <JsonLd
+        data={articleJsonLd({
+          title: guide.title,
+          description: guide.description,
+          path,
+          datePublished: guide.published,
+          dateModified: guide.updated,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Guides", path: "/guides/" },
+          { name: guide.title, path },
+        ])}
+      />
     </Container>
   );
 }

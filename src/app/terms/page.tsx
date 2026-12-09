@@ -13,7 +13,10 @@ export default function TermsPage() {
     <LegalPage title="Terms of Service" updated="9 December 2026">
       <p>By using {siteConfig.name} (“the site”), you agree to these terms. If you don&apos;t agree, please don&apos;t use the site.</p>
       <h2>The service</h2>
-      <p>The site provides free tools that process images and PDFs in your browser. No account is needed. Tools may change, be improved or be removed at any time.</p>
+      <p>
+        The site provides free tools that process images and PDFs in your browser. No account is needed. Tools may change, be improved or be
+        removed at any time.
+      </p>
       <h2>Your responsibilities</h2>
       <ul>
         <li>Only process files you have the right to use.</li>
@@ -22,13 +25,14 @@ export default function TermsPage() {
       </ul>
       <h2>No guarantee of acceptance</h2>
       <p>
-        Presets and tools help you meet published requirements, but application portals make their own decisions. The site does not guarantee
-        that any file will be accepted. Always follow the official instructions.
+        Presets and tools help you meet published requirements, but application portals make their own decisions. The site does not
+        guarantee that any file will be accepted. Always follow the official instructions.
       </p>
       <h2>Provided “as is”</h2>
       <p>
-        The site is provided free of charge and “as is”, without warranties of any kind. To the extent permitted by law, the site owner is not
-        liable for any loss arising from its use, including rejected applications, missed deadlines or lost data. Keep your original files.
+        The site is provided free of charge and “as is”, without warranties of any kind. To the extent permitted by law, the site owner is
+        not liable for any loss arising from its use, including rejected applications, missed deadlines or lost data. Keep your original
+        files.
       </p>
       <h2>Open-source software</h2>
       <p>The site uses open-source libraries, each under its own licence.</p>

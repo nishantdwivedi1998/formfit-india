@@ -1,17 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import {
-  Combine,
-  Crop,
-  FileArchive,
-  FileImage,
-  ImageDown,
-  Images,
-  Minimize2,
-  RefreshCw,
-  Ratio,
-  Scissors,
-  Signature,
-} from "lucide-react";
+import { Combine, Crop, FileArchive, FileImage, ImageDown, Images, Minimize2, RefreshCw, Ratio, Scissors, Signature } from "lucide-react";
 
 export type ToolCategory = "image" | "pdf";
 

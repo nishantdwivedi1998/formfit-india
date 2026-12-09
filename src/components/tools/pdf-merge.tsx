@@ -53,33 +53,66 @@ export function PdfMergeTool() {
   return (
     <Panel>
       <div className="space-y-4">
-        <Dropzone accept={PDF_KINDS} multiple onFiles={(f) => { setOutput(null); add(f); }} disabled={busy} compact={items.length > 0} hint={"PDF files · up to " + LIMITS.maxPdfs} />
+        <Dropzone
+          accept={PDF_KINDS}
+          multiple
+          onFiles={(f) => {
+            setOutput(null);
+            add(f);
+          }}
+          disabled={busy}
+          compact={items.length > 0}
+          hint={"PDF files · up to " + LIMITS.maxPdfs}
+        />
         {checking && <ProcessingStatus label="Checking files…" />}
-        {errors.map((e) => <ErrorState key={e} message={e} />)}
+        {errors.map((e) => (
+          <ErrorState key={e} message={e} />
+        ))}
 
         {items.length > 0 && (
           <>
             <SortableList
               label="PDFs to merge, in order"
               items={items}
-              onMove={(a, b) => { setOutput(null); move(a, b); }}
+              onMove={(a, b) => {
+                setOutput(null);
+                move(a, b);
+              }}
               renderItem={(item) => (
                 <div className="flex items-center gap-3">
                   <FileText className="size-5 shrink-0 text-primary" aria-hidden />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium" title={item.file.name}>{item.file.name}</p>
+                    <p className="truncate text-sm font-medium" title={item.file.name}>
+                      {item.file.name}
+                    </p>
                     <p className={item.error ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>
-                      {item.error ?? (item.pages + " page" + (item.pages === 1 ? "" : "s") + " · " + formatBytes(item.file.size))}
+                      {item.error ?? item.pages + " page" + (item.pages === 1 ? "" : "s") + " · " + formatBytes(item.file.size)}
                     </p>
                   </div>
-                  <Button size="icon" variant="ghost" className="size-8" aria-label={"Remove " + item.file.name} onClick={() => { setOutput(null); remove(item.id); }}>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="size-8"
+                    aria-label={"Remove " + item.file.name}
+                    onClick={() => {
+                      setOutput(null);
+                      remove(item.id);
+                    }}
+                  >
                     <Trash2 aria-hidden />
                   </Button>
                 </div>
               )}
             />
-            {invalid > 0 && <Notice tone="warning">{invalid} file{invalid > 1 ? "s" : ""} can&apos;t be merged and will be skipped. Remove {invalid > 1 ? "them" : "it"} or replace with a readable PDF.</Notice>}
-            <p className="text-sm text-muted-foreground">{valid.length} files · {totalPages} pages in total</p>
+            {invalid > 0 && (
+              <Notice tone="warning">
+                {invalid} file{invalid > 1 ? "s" : ""} can&apos;t be merged and will be skipped. Remove {invalid > 1 ? "them" : "it"} or
+                replace with a readable PDF.
+              </Notice>
+            )}
+            <p className="text-sm text-muted-foreground">
+              {valid.length} files · {totalPages} pages in total
+            </p>
 
             <Field label="File name" htmlFor="merge-name">
               <Input id="merge-name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -89,7 +122,15 @@ export function PdfMergeTool() {
               <Button size="lg" onClick={merge} disabled={busy || valid.length < 2}>
                 <Combine aria-hidden /> Merge {valid.length} PDFs
               </Button>
-              <Button size="lg" variant="ghost" onClick={() => { clear(); setOutput(null); setJobError(null); }}>
+              <Button
+                size="lg"
+                variant="ghost"
+                onClick={() => {
+                  clear();
+                  setOutput(null);
+                  setJobError(null);
+                }}
+              >
                 <Trash2 aria-hidden /> Clear all files
               </Button>
             </div>

@@ -12,11 +12,7 @@ let nextId = 1;
 const pending = new Map<number, Pending>();
 
 function workerSupported(): boolean {
-  return (
-    typeof Worker !== "undefined" &&
-    typeof OffscreenCanvas !== "undefined" &&
-    "convertToBlob" in OffscreenCanvas.prototype
-  );
+  return typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined" && "convertToBlob" in OffscreenCanvas.prototype;
 }
 
 function failAll(err: unknown) {
@@ -58,7 +54,12 @@ function cancelWorker() {
   failAll(new DOMException("Cancelled", "AbortError"));
 }
 
-function send<T>(type: "render" | "target", bitmap: ImageBitmap, job: RenderJob | TargetJob, opts: { onProgress?: (n: number) => void; signal?: AbortSignal }) {
+function send<T>(
+  type: "render" | "target",
+  bitmap: ImageBitmap,
+  job: RenderJob | TargetJob,
+  opts: { onProgress?: (n: number) => void; signal?: AbortSignal },
+) {
   const w = getWorker()!;
   return new Promise<T>((resolve, reject) => {
     const id = nextId++;

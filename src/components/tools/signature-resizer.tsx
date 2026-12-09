@@ -9,7 +9,15 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import {
-  DownloadButton, ErrorState, Field, FileFacts, ImagePreview, Notice, Panel, ProcessingStatus, ToggleGroup,
+  DownloadButton,
+  ErrorState,
+  Field,
+  FileFacts,
+  ImagePreview,
+  Notice,
+  Panel,
+  ProcessingStatus,
+  ToggleGroup,
 } from "@/components/tools/parts";
 import { CropSelector } from "@/components/tools/crop-selector";
 import { useImageInput } from "@/hooks/use-image-input";
@@ -120,9 +128,17 @@ export function SignatureResizerTool() {
         : resolveSize(work, { width: Number(width) || null, height: Number(height) || null, keepAspect: true });
       const draw = { size, background: "#ffffff", fit: box ? ("contain" as const) : ("stretch" as const) };
       if (kb > 0) {
-        const outcome = await runTarget(work, { draw, format, limitBytes: Math.floor(kb * 1024), minQuality: 0.3, allowResize: !box }, { signal: controller.current.signal });
+        const outcome = await runTarget(
+          work,
+          { draw, format, limitBytes: Math.floor(kb * 1024), minQuality: 0.3, allowResize: !box },
+          { signal: controller.current.signal },
+        );
         if (outcome.size > kb * 1024) {
-          setJobError("The target size could not be reached. The smallest result was " + formatBytes(outcome.size) + ". Try smaller dimensions or JPG.");
+          setJobError(
+            "The target size could not be reached. The smallest result was " +
+              formatBytes(outcome.size) +
+              ". Try smaller dimensions or JPG.",
+          );
           track(SLUG, "processing_failed");
           return;
         }
@@ -172,93 +188,153 @@ export function SignatureResizerTool() {
   return (
     <div className="space-y-4">
       {presetBanner}
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-      <Panel title="1. Crop">
-        <div className="space-y-4">
-          <FileFacts name={image.file.name} size={image.file.size} width={image.width} height={image.height} type={kindLabel(image.kind)} />
-          {preview && crop ? (
-            <CropSelector preview={preview} source={image} value={crop} onChange={setCrop} />
-          ) : (
-            <ProcessingStatus label="Preparing preview…" />
-          )}
-          <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" onClick={autoTrim}>
-              <Scissors aria-hidden /> Trim whitespace
-            </Button>
-            <Button variant="outline" onClick={() => setCrop({ x: 0, y: 0, width: image.width, height: image.height })}>
-              <Crop aria-hidden /> Reset crop
-            </Button>
-          </div>
-          {note && <Notice tone="warning">{note}</Notice>}
-        </div>
-      </Panel>
-
-      <Panel title="2. Size and output">
-        <form
-          className="space-y-5"
-          onSubmit={(e) => {
-            e.preventDefault();
-            generate();
-          }}
-        >
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <Switch id="sig-clean" checked={clean} onCheckedChange={setClean} />
-              <Label htmlFor="sig-clean">Clean white background</Label>
-            </div>
-            {clean && (
-              <Field label={"Background threshold: " + threshold} hint="Lower it if faint strokes disappear. Raise it if grey paper remains.">
-                <Slider aria-label="Background threshold" min={120} max={245} step={1} value={[threshold]} onValueChange={(v) => setThreshold(v[0])} />
-              </Field>
-            )}
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="Width (px)" htmlFor="sig-w">
-              <Input id="sig-w" type="number" inputMode="numeric" min={1} placeholder="e.g. 140" value={width} onChange={(e) => setWidth(e.target.value)} />
-            </Field>
-            <Field label="Height (px)" htmlFor="sig-h">
-              <Input id="sig-h" type="number" inputMode="numeric" min={1} placeholder="e.g. 60" value={height} onChange={(e) => setHeight(e.target.value)} />
-            </Field>
-          </div>
-          <p className="-mt-2 text-xs text-muted-foreground">With both set, the signature is centred on white at exactly that size without stretching.</p>
-
-          <Field label="Maximum size in KB (optional)" htmlFor="sig-kb">
-            <Input id="sig-kb" type="number" inputMode="decimal" min={1} step="any" placeholder="e.g. 20" value={targetKb} onChange={(e) => setTargetKb(e.target.value)} />
-          </Field>
-
-          <Field label="Format">
-            <ToggleGroup label="Format" value={format} onChange={setFormat} options={[{ value: "jpeg", label: "JPG" }, { value: "png", label: "PNG" }]} />
-          </Field>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button type="submit" size="lg" disabled={busy}>Create signature file</Button>
-            {busy ? (
-              <Button variant="outline" size="lg" onClick={() => controller.current?.abort()}>
-                <X aria-hidden /> Cancel
-              </Button>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <Panel title="1. Crop">
+          <div className="space-y-4">
+            <FileFacts
+              name={image.file.name}
+              size={image.file.size}
+              width={image.width}
+              height={image.height}
+              type={kindLabel(image.kind)}
+            />
+            {preview && crop ? (
+              <CropSelector preview={preview} source={image} value={crop} onChange={setCrop} />
             ) : (
-              <Button variant="outline" size="lg" onClick={startOver}>
-                <RotateCcw aria-hidden /> Start again
-              </Button>
+              <ProcessingStatus label="Preparing preview…" />
             )}
-          </div>
-
-          {busy && <ProcessingStatus label="Processing signature…" />}
-          {jobError && <ErrorState message={jobError} />}
-          {output && !busy && (
-            <div className="space-y-3">
-              <ImagePreview blob={output.blob} alt="Processed signature" className="min-h-24" />
-              <p className="text-sm" data-testid="signature-result">
-                {output.width} × {output.height} px · <strong>{formatBytes(output.blob.size)}</strong>
-              </p>
-              <DownloadButton blob={output.blob} filename={stripExtension(image.file.name) + "-signature" + formatInfo(format).ext} tool={SLUG} className="w-full sm:w-auto" />
-              <p className="text-xs text-muted-foreground">Check the requirements on the official portal. We can&apos;t guarantee any portal will accept a file.</p>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" onClick={autoTrim}>
+                <Scissors aria-hidden /> Trim whitespace
+              </Button>
+              <Button variant="outline" onClick={() => setCrop({ x: 0, y: 0, width: image.width, height: image.height })}>
+                <Crop aria-hidden /> Reset crop
+              </Button>
             </div>
-          )}
-        </form>
-      </Panel>
-    </div>
+            {note && <Notice tone="warning">{note}</Notice>}
+          </div>
+        </Panel>
+
+        <Panel title="2. Size and output">
+          <form
+            className="space-y-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              generate();
+            }}
+          >
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <Switch id="sig-clean" checked={clean} onCheckedChange={setClean} />
+                <Label htmlFor="sig-clean">Clean white background</Label>
+              </div>
+              {clean && (
+                <Field
+                  label={"Background threshold: " + threshold}
+                  hint="Lower it if faint strokes disappear. Raise it if grey paper remains."
+                >
+                  <Slider
+                    aria-label="Background threshold"
+                    min={120}
+                    max={245}
+                    step={1}
+                    value={[threshold]}
+                    onValueChange={(v) => setThreshold(v[0])}
+                  />
+                </Field>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Width (px)" htmlFor="sig-w">
+                <Input
+                  id="sig-w"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  placeholder="e.g. 140"
+                  value={width}
+                  onChange={(e) => setWidth(e.target.value)}
+                />
+              </Field>
+              <Field label="Height (px)" htmlFor="sig-h">
+                <Input
+                  id="sig-h"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  placeholder="e.g. 60"
+                  value={height}
+                  onChange={(e) => setHeight(e.target.value)}
+                />
+              </Field>
+            </div>
+            <p className="-mt-2 text-xs text-muted-foreground">
+              With both set, the signature is centred on white at exactly that size without stretching.
+            </p>
+
+            <Field label="Maximum size in KB (optional)" htmlFor="sig-kb">
+              <Input
+                id="sig-kb"
+                type="number"
+                inputMode="decimal"
+                min={1}
+                step="any"
+                placeholder="e.g. 20"
+                value={targetKb}
+                onChange={(e) => setTargetKb(e.target.value)}
+              />
+            </Field>
+
+            <Field label="Format">
+              <ToggleGroup
+                label="Format"
+                value={format}
+                onChange={setFormat}
+                options={[
+                  { value: "jpeg", label: "JPG" },
+                  { value: "png", label: "PNG" },
+                ]}
+              />
+            </Field>
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button type="submit" size="lg" disabled={busy}>
+                Create signature file
+              </Button>
+              {busy ? (
+                <Button variant="outline" size="lg" onClick={() => controller.current?.abort()}>
+                  <X aria-hidden /> Cancel
+                </Button>
+              ) : (
+                <Button variant="outline" size="lg" onClick={startOver}>
+                  <RotateCcw aria-hidden /> Start again
+                </Button>
+              )}
+            </div>
+
+            {busy && <ProcessingStatus label="Processing signature…" />}
+            {jobError && <ErrorState message={jobError} />}
+            {output && !busy && (
+              <div className="space-y-3">
+                <ImagePreview blob={output.blob} alt="Processed signature" className="min-h-24" />
+                <p className="text-sm" data-testid="signature-result">
+                  {output.width} × {output.height} px · <strong>{formatBytes(output.blob.size)}</strong>
+                </p>
+                <DownloadButton
+                  blob={output.blob}
+                  filename={stripExtension(image.file.name) + "-signature" + formatInfo(format).ext}
+                  tool={SLUG}
+                  className="w-full sm:w-auto"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Check the requirements on the official portal. We can&apos;t guarantee any portal will accept a file.
+                </p>
+              </div>
+            )}
+          </form>
+        </Panel>
+      </div>
     </div>
   );
 }

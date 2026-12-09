@@ -54,7 +54,10 @@ export function PresetDirectory() {
       {results.length === 0 ? (
         <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
           No presets match “{query}”. Use the{" "}
-          <Link href="/tools/image-to-kb/" className="font-medium text-primary underline">Exact KB tool</Link> with your own numbers.
+          <Link href="/tools/image-to-kb/" className="font-medium text-primary underline">
+            Exact KB tool
+          </Link>{" "}
+          with your own numbers.
         </div>
       ) : (
         <ul className="grid gap-5">
@@ -92,22 +95,39 @@ function PresetCard({ preset }: { preset: Preset }) {
         <table className="w-full min-w-[520px] text-left text-sm">
           <thead className="text-muted-foreground">
             <tr className="border-b">
-              <th scope="col" className="py-2 pr-3 font-medium">File</th>
-              <th scope="col" className="py-2 pr-3 font-medium">Dimensions</th>
-              <th scope="col" className="py-2 pr-3 font-medium">File size</th>
-              <th scope="col" className="py-2 pr-3 font-medium">Format</th>
-              <th scope="col" className="py-2 font-medium"><span className="sr-only">Action</span></th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                File
+              </th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                Dimensions
+              </th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                File size
+              </th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                Format
+              </th>
+              <th scope="col" className="py-2 font-medium">
+                <span className="sr-only">Action</span>
+              </th>
             </tr>
           </thead>
           <tbody>
             {preset.files.map((f) => (
               <tr key={f.label} className="border-b last:border-0">
-                <th scope="row" className="py-2.5 pr-3 font-medium">{f.label}</th>
-                <td className="py-2.5 pr-3">{f.dimensionNote ?? (f.width && f.height ? f.width + " × " + f.height + " px" : "Not specified")}</td>
+                <th scope="row" className="py-2.5 pr-3 font-medium">
+                  {f.label}
+                </th>
+                <td className="py-2.5 pr-3">
+                  {f.dimensionNote ?? (f.width && f.height ? f.width + " × " + f.height + " px" : "Not specified")}
+                </td>
                 <td className="py-2.5 pr-3 whitespace-nowrap">{sizeText(f)}</td>
                 <td className="py-2.5 pr-3">{f.formats}</td>
                 <td className="py-2.5 text-right">
-                  <Link href={presetToolHref(preset, f)} className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-primary hover:underline">
+                  <Link
+                    href={presetToolHref(preset, f)}
+                    className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-primary hover:underline"
+                  >
                     Prepare <ArrowRight className="size-3.5" aria-hidden />
                   </Link>
                 </td>
@@ -125,13 +145,22 @@ function PresetCard({ preset }: { preset: Preset }) {
 
       <div className="mt-4 flex flex-col gap-1 border-t pt-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         {preset.source ? (
-          <a href={preset.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+          <a
+            href={preset.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+          >
             Source: {preset.source.title} <ExternalLink className="size-3" aria-hidden />
           </a>
         ) : (
           <span>Not based on an official notice.</span>
         )}
-        {preset.lastVerified && <span>Last checked: {new Date(preset.lastVerified).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>}
+        {preset.lastVerified && (
+          <span>
+            Last checked: {new Date(preset.lastVerified).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+          </span>
+        )}
       </div>
     </article>
   );

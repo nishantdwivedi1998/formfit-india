@@ -11,7 +11,16 @@ import { Thumb } from "@/components/tools/thumb";
 import { usePendingFiles } from "@/hooks/use-pending-files";
 import { decodeImage } from "@/lib/image/decode";
 import { drawImageTo } from "@/lib/image/draw";
-import { pageSizeFor, placeImage, MARGIN_PT, type FitMode, type MarginOption, type Orientation, type PageSizeOption, type PdfLayout } from "@/lib/pdf/layout";
+import {
+  pageSizeFor,
+  placeImage,
+  MARGIN_PT,
+  type FitMode,
+  type MarginOption,
+  type Orientation,
+  type PageSizeOption,
+  type PdfLayout,
+} from "@/lib/pdf/layout";
 import { IMAGE_KINDS, LIMITS, intakeFiles, toUserMessage } from "@/lib/validation/file";
 import { track } from "@/lib/analytics/track";
 import { cn, formatBytes, safeFileName } from "@/lib/utils";
@@ -104,7 +113,10 @@ export function ImageToPdfTool() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     const place = placeImage(img, page, layout);
     const m = (pageSize === "original" ? 0 : MARGIN_PT[margin]) * scale;
-    const drawn = drawImageTo(current.preview, { size: { width: Math.max(1, place.width * scale), height: Math.max(1, place.height * scale) }, rotate: current.rotation });
+    const drawn = drawImageTo(current.preview, {
+      size: { width: Math.max(1, place.width * scale), height: Math.max(1, place.height * scale) },
+      rotate: current.rotation,
+    });
     ctx.save();
     ctx.beginPath();
     ctx.rect(m, m, canvas.width - 2 * m, canvas.height - 2 * m);
@@ -151,7 +163,10 @@ export function ImageToPdfTool() {
 
   async function generate() {
     if (!items.length) return;
-    if (pageSize === "custom" && (!(Number(customW) >= 20) || !(Number(customH) >= 20) || Number(customW) > 2000 || Number(customH) > 2000)) {
+    if (
+      pageSize === "custom" &&
+      (!(Number(customW) >= 20) || !(Number(customH) >= 20) || Number(customW) > 2000 || Number(customH) > 2000)
+    ) {
       setJobError("Custom page size must be between 20 and 2000 mm on each side.");
       return;
     }
@@ -183,9 +198,18 @@ export function ImageToPdfTool() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <Panel title="Images">
         <div className="space-y-4">
-          <Dropzone accept={IMAGE_KINDS} multiple onFiles={addFiles} disabled={busy || adding} compact={items.length > 0} hint={"JPG, PNG or WebP · up to " + LIMITS.maxImages + " images"} />
+          <Dropzone
+            accept={IMAGE_KINDS}
+            multiple
+            onFiles={addFiles}
+            disabled={busy || adding}
+            compact={items.length > 0}
+            hint={"JPG, PNG or WebP · up to " + LIMITS.maxImages + " images"}
+          />
           {adding && <ProcessingStatus label="Adding images…" />}
-          {intakeErrors.map((e) => <ErrorState key={e} message={e} />)}
+          {intakeErrors.map((e) => (
+            <ErrorState key={e} message={e} />
+          ))}
           {items.length > 0 && (
             <>
               <SortableList
@@ -194,19 +218,38 @@ export function ImageToPdfTool() {
                 onMove={move}
                 renderItem={(item) => (
                   <div className={cn("flex items-center gap-3 rounded-md", current?.id === item.id && "ring-2 ring-primary/40")}>
-                    <button type="button" onClick={() => setSelected(item.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={"Preview " + item.file.name}>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(item.id)}
+                      className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                      aria-label={"Preview " + item.file.name}
+                    >
                       <span style={{ transform: "rotate(" + item.rotation + "deg)" }} className="inline-block transition-transform">
                         <Thumb blob={item.file} alt="" />
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-medium">{item.file.name}</span>
-                        <span className="block text-xs text-muted-foreground">{item.width} × {item.height} · {formatBytes(item.file.size)}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {item.width} × {item.height} · {formatBytes(item.file.size)}
+                        </span>
                       </span>
                     </button>
-                    <Button size="icon" variant="ghost" className="size-8" aria-label={"Rotate " + item.file.name} onClick={() => update(item.id, { rotation: (((item.rotation + 90) % 360) as Rotation) })}>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="size-8"
+                      aria-label={"Rotate " + item.file.name}
+                      onClick={() => update(item.id, { rotation: ((item.rotation + 90) % 360) as Rotation })}
+                    >
                       <RotateCw aria-hidden />
                     </Button>
-                    <Button size="icon" variant="ghost" className="size-8" aria-label={"Remove " + item.file.name} onClick={() => removeItem(item.id)}>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="size-8"
+                      aria-label={"Remove " + item.file.name}
+                      onClick={() => removeItem(item.id)}
+                    >
                       <Trash2 aria-hidden />
                     </Button>
                   </div>
@@ -223,24 +266,96 @@ export function ImageToPdfTool() {
       <Panel title="Page setup">
         <div className="space-y-5">
           <Field label="Page size">
-            <ToggleGroup label="Page size" value={pageSize} onChange={(v) => { setPageSize(v); setOutput(null); }} options={[{ value: "a4", label: "A4" }, { value: "letter", label: "Letter" }, { value: "original", label: "Image size" }, { value: "custom", label: "Custom" }]} />
+            <ToggleGroup
+              label="Page size"
+              value={pageSize}
+              onChange={(v) => {
+                setPageSize(v);
+                setOutput(null);
+              }}
+              options={[
+                { value: "a4", label: "A4" },
+                { value: "letter", label: "Letter" },
+                { value: "original", label: "Image size" },
+                { value: "custom", label: "Custom" },
+              ]}
+            />
           </Field>
           {pageSize === "custom" && (
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Width (mm)" htmlFor="pdf-cw"><Input id="pdf-cw" type="number" inputMode="decimal" value={customW} onChange={(e) => { setCustomW(e.target.value); setOutput(null); }} /></Field>
-              <Field label="Height (mm)" htmlFor="pdf-ch"><Input id="pdf-ch" type="number" inputMode="decimal" value={customH} onChange={(e) => { setCustomH(e.target.value); setOutput(null); }} /></Field>
+              <Field label="Width (mm)" htmlFor="pdf-cw">
+                <Input
+                  id="pdf-cw"
+                  type="number"
+                  inputMode="decimal"
+                  value={customW}
+                  onChange={(e) => {
+                    setCustomW(e.target.value);
+                    setOutput(null);
+                  }}
+                />
+              </Field>
+              <Field label="Height (mm)" htmlFor="pdf-ch">
+                <Input
+                  id="pdf-ch"
+                  type="number"
+                  inputMode="decimal"
+                  value={customH}
+                  onChange={(e) => {
+                    setCustomH(e.target.value);
+                    setOutput(null);
+                  }}
+                />
+              </Field>
             </div>
           )}
           {pageSize !== "original" && (
             <>
               <Field label="Orientation">
-                <ToggleGroup label="Orientation" value={orientation} onChange={(v) => { setOrientation(v); setOutput(null); }} options={[{ value: "auto", label: "Auto" }, { value: "portrait", label: "Portrait" }, { value: "landscape", label: "Landscape" }]} />
+                <ToggleGroup
+                  label="Orientation"
+                  value={orientation}
+                  onChange={(v) => {
+                    setOrientation(v);
+                    setOutput(null);
+                  }}
+                  options={[
+                    { value: "auto", label: "Auto" },
+                    { value: "portrait", label: "Portrait" },
+                    { value: "landscape", label: "Landscape" },
+                  ]}
+                />
               </Field>
               <Field label="Margins">
-                <ToggleGroup label="Margins" value={margin} onChange={(v) => { setMargin(v); setOutput(null); }} options={[{ value: "none", label: "None" }, { value: "small", label: "Small" }, { value: "medium", label: "Medium" }, { value: "large", label: "Large" }]} />
+                <ToggleGroup
+                  label="Margins"
+                  value={margin}
+                  onChange={(v) => {
+                    setMargin(v);
+                    setOutput(null);
+                  }}
+                  options={[
+                    { value: "none", label: "None" },
+                    { value: "small", label: "Small" },
+                    { value: "medium", label: "Medium" },
+                    { value: "large", label: "Large" },
+                  ]}
+                />
               </Field>
               <Field label="Image fit" hint="Fit shows the whole image. Fill covers the page and may crop edges.">
-                <ToggleGroup label="Image fit" value={fit} onChange={(v) => { setFit(v); setOutput(null); }} options={[{ value: "fit", label: "Fit" }, { value: "fill", label: "Fill" }, { value: "actual", label: "Actual size" }]} />
+                <ToggleGroup
+                  label="Image fit"
+                  value={fit}
+                  onChange={(v) => {
+                    setFit(v);
+                    setOutput(null);
+                  }}
+                  options={[
+                    { value: "fit", label: "Fit" },
+                    { value: "fill", label: "Fill" },
+                    { value: "actual", label: "Actual size" },
+                  ]}
+                />
               </Field>
             </>
           )}
@@ -266,7 +381,9 @@ export function ImageToPdfTool() {
           {jobError && <ErrorState message={jobError} />}
           {output && !busy && (
             <div className="space-y-3 rounded-lg border border-green-200 bg-green-50/60 p-4">
-              <p className="text-sm" data-testid="pdf-result">PDF ready: {items.length} pages, <strong>{formatBytes(output.size)}</strong></p>
+              <p className="text-sm" data-testid="pdf-result">
+                PDF ready: {items.length} pages, <strong>{formatBytes(output.size)}</strong>
+              </p>
               <DownloadButton blob={output} filename={safeFileName(name, "documents") + ".pdf"} tool={SLUG} label="Download PDF" />
             </div>
           )}

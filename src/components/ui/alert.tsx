@@ -15,10 +15,6 @@ const alertVariants = cva("relative flex gap-3 rounded-lg border p-4 text-sm [&>
   defaultVariants: { variant: "default" },
 });
 
-export function Alert({
-  className,
-  variant,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>) {
+export function Alert({ className, variant, ...props }: React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>) {
   return <div role={variant === "destructive" ? "alert" : "status"} className={cn(alertVariants({ variant }), className)} {...props} />;
 }

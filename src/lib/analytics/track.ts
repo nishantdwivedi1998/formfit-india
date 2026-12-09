@@ -1,12 +1,7 @@
 import { analyticsEnabled } from "@/lib/analytics/config";
 
 export type AnalyticsEvent =
-  | "tool_opened"
-  | "file_selected"
-  | "processing_started"
-  | "processing_completed"
-  | "processing_failed"
-  | "download_clicked";
+  "tool_opened" | "file_selected" | "processing_started" | "processing_completed" | "processing_failed" | "download_clicked";
 
 interface GoatCounter {
   count?: (vars: { path: string; title?: string; event?: boolean }) => void;

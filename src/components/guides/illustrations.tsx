@@ -18,20 +18,33 @@ export function QualitySearchDiagram() {
     { q: 41, kb: 49, ok: true },
   ];
   return (
-    <svg viewBox="0 0 520 230" className="w-full max-w-lg" role="img" aria-label="Each attempt tries a quality between the last too-big and last small-enough result">
+    <svg
+      viewBox="0 0 520 230"
+      className="w-full max-w-lg"
+      role="img"
+      aria-label="Each attempt tries a quality between the last too-big and last small-enough result"
+    >
       <line x1="40" y1="190" x2="500" y2="190" stroke="#94a3b8" />
       <line x1="40" y1="20" x2="40" y2="190" stroke="#94a3b8" />
       <line x1="40" y1="118" x2="500" y2="118" stroke="#b91c1c" strokeDasharray="5 4" />
-      <text x="496" y="111" textAnchor="end" fontSize="12" fill="#b91c1c">50 KB limit</text>
+      <text x="496" y="111" textAnchor="end" fontSize="12" fill="#b91c1c">
+        50 KB limit
+      </text>
       {steps.map((s, i) => {
         const h = Math.min(165, s.kb * 0.9);
         const x = 70 + i * 88;
         return (
           <g key={i}>
             <rect x={x} y={190 - h} width="46" height={h} rx="4" fill={s.ok ? "#16a34a" : "#93c5fd"} />
-            <text x={x + 23} y={184 - h} textAnchor="middle" fontSize="12" fill="#0f172a">{s.kb} KB</text>
-            <text x={x + 23} y="207" textAnchor="middle" fontSize="12" fill="#334155">q {s.q}%</text>
-            <text x={x + 23} y="224" textAnchor="middle" fontSize="11" fill="#64748b">try {i + 1}</text>
+            <text x={x + 23} y={184 - h} textAnchor="middle" fontSize="12" fill="#0f172a">
+              {s.kb} KB
+            </text>
+            <text x={x + 23} y="207" textAnchor="middle" fontSize="12" fill="#334155">
+              q {s.q}%
+            </text>
+            <text x={x + 23} y="224" textAnchor="middle" fontSize="11" fill="#64748b">
+              try {i + 1}
+            </text>
           </g>
         );
       })}
@@ -42,12 +55,19 @@ export function QualitySearchDiagram() {
 export function SignatureTrimDiagram() {
   const stroke = "M30 70 C 50 30, 70 90, 90 55 S 130 40, 150 65 S 190 80, 210 50";
   return (
-    <svg viewBox="0 0 520 170" className="w-full max-w-lg" role="img" aria-label="Before: signature on grey paper with wide margins. After: trimmed, on white, at 140 by 60 pixels">
+    <svg
+      viewBox="0 0 520 170"
+      className="w-full max-w-lg"
+      role="img"
+      aria-label="Before: signature on grey paper with wide margins. After: trimmed, on white, at 140 by 60 pixels"
+    >
       <rect x="10" y="10" width="240" height="150" rx="6" fill="#e7e2d8" stroke="#cbd5e1" />
       <g transform="translate(20 25)">
         <path d={stroke} fill="none" stroke="#1e293b" strokeWidth="4" strokeLinecap="round" />
       </g>
-      <text x="130" y="152" textAnchor="middle" fontSize="12" fill="#475569">Before: off-white paper, big margins</text>
+      <text x="130" y="152" textAnchor="middle" fontSize="12" fill="#475569">
+        Before: off-white paper, big margins
+      </text>
       <path d="M262 85 h28" stroke="#1d4ed8" strokeWidth="3" markerEnd="url(#arrow)" />
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -58,7 +78,9 @@ export function SignatureTrimDiagram() {
       <g transform="translate(296 20) scale(0.9)">
         <path d={stroke} fill="none" stroke="#1e293b" strokeWidth="4" strokeLinecap="round" />
       </g>
-      <text x="408" y="148" textAnchor="middle" fontSize="12" fill="#475569">After: trimmed, white, 140 × 60 px</text>
+      <text x="408" y="148" textAnchor="middle" fontSize="12" fill="#475569">
+        After: trimmed, white, 140 × 60 px
+      </text>
     </svg>
   );
 }
@@ -71,7 +93,9 @@ export function ImagesToPdfDiagram() {
           <rect width="56" height="72" rx="4" fill="#dbeafe" stroke="#93c5fd" />
           <circle cx="18" cy="22" r="7" fill="#60a5fa" />
           <path d="M6 62 L24 40 L36 52 L44 44 L52 62 z" fill="#3b82f6" />
-          <text x="28" y="92" textAnchor="middle" fontSize="12" fill="#334155">{i + 1}</text>
+          <text x="28" y="92" textAnchor="middle" fontSize="12" fill="#334155">
+            {i + 1}
+          </text>
         </g>
       ))}
       <path d="M230 80 h40" stroke="#1d4ed8" strokeWidth="3" markerEnd="url(#arrow2)" />
@@ -86,7 +110,9 @@ export function ImagesToPdfDiagram() {
           <rect x="12" y="14" width="72" height="56" fill="#dbeafe" />
         </g>
       ))}
-      <text x="430" y="152" textAnchor="middle" fontSize="12" fill="#334155">One PDF, 3 pages</text>
+      <text x="430" y="152" textAnchor="middle" fontSize="12" fill="#334155">
+        One PDF, 3 pages
+      </text>
     </svg>
   );
 }

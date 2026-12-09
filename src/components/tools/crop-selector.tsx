@@ -66,7 +66,12 @@ export function CropSelector({ preview, source, value, onChange }: CropSelectorP
         {!full && (
           <div
             className="pointer-events-none absolute border-2 border-primary shadow-[0_0_0_9999px_rgba(15,23,42,0.35)]"
-            style={{ left: pct(shown.x, source.width), top: pct(shown.y, source.height), width: pct(shown.width, source.width), height: pct(shown.height, source.height) }}
+            style={{
+              left: pct(shown.x, source.width),
+              top: pct(shown.y, source.height),
+              width: pct(shown.width, source.width),
+              height: pct(shown.height, source.height),
+            }}
           />
         )}
       </div>

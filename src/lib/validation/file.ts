@@ -45,15 +45,27 @@ export function detectKind(bytes: Uint8Array): FileKind | null {
   if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpeg";
   if (
     bytes.length >= 8 &&
-    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
-    bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
   ) {
     return "png";
   }
   if (
     bytes.length >= 12 &&
-    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
-    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
   ) {
     return "webp";
   }
@@ -112,7 +124,11 @@ export async function validateFile(file: File, accept: FileKind[]): Promise<Vali
     const ext = extensionOf(file.name);
     const claimed = (Object.keys(EXTENSIONS) as FileKind[]).find((k) => EXTENSIONS[k].includes(ext));
     if (claimed && accept.includes(claimed)) {
-      return { ok: false, message: file.name + ": the file name says " + kindLabel(claimed) + ", but the content isn't a valid " + kindLabel(claimed) + " file." };
+      return {
+        ok: false,
+        message:
+          file.name + ": the file name says " + kindLabel(claimed) + ", but the content isn't a valid " + kindLabel(claimed) + " file.",
+      };
     }
     return { ok: false, message: file.name + ": this file type is not supported." };
   }

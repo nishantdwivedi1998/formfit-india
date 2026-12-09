@@ -4,14 +4,24 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "Signature Resizer – Crop, Clean and Compress a Signature",
-  description: "Crop your signature, trim extra whitespace, whiten the paper background and resize it to the pixels and KB your application form needs.",
+  description:
+    "Crop your signature, trim extra whitespace, whiten the paper background and resize it to the pixels and KB your application form needs.",
   path: "/tools/signature-resizer/",
 });
 
 const faq = [
-  { q: "What is the best way to capture my signature?", a: "Sign with a black or dark blue pen on plain white paper. Photograph it in good, even light without shadows, holding the phone parallel to the paper." },
-  { q: "What does “Clean white background” do?", a: "It turns light grey or off-white paper into pure white, which usually looks cleaner and compresses better. If faint strokes disappear, lower the threshold." },
-  { q: "Will my signature be accepted by the portal?", a: "We can't promise that. Each portal sets its own rules. Check the dimensions, size and format in the official instructions before uploading." },
+  {
+    q: "What is the best way to capture my signature?",
+    a: "Sign with a black or dark blue pen on plain white paper. Photograph it in good, even light without shadows, holding the phone parallel to the paper.",
+  },
+  {
+    q: "What does “Clean white background” do?",
+    a: "It turns light grey or off-white paper into pure white, which usually looks cleaner and compresses better. If faint strokes disappear, lower the threshold.",
+  },
+  {
+    q: "Will my signature be accepted by the portal?",
+    a: "We can't promise that. Each portal sets its own rules. Check the dimensions, size and format in the official instructions before uploading.",
+  },
 ];
 
 export default function Page() {

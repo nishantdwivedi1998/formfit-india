@@ -20,14 +20,14 @@ export default function DisclaimerPage() {
       </p>
       <h2>Requirements may change</h2>
       <p>
-        <strong>Application requirements may change. Always verify the latest instructions on the official application portal.</strong>{" "}
-        Each verified <Link href="/presets/">preset</Link> links to the document it came from and shows when it was last checked. General presets
+        <strong>Application requirements may change. Always verify the latest instructions on the official application portal.</strong> Each
+        verified <Link href="/presets/">preset</Link> links to the document it came from and shows when it was last checked. General presets
         are only starting points.
       </p>
       <h2>Results</h2>
       <p>
-        Compression and conversion results depend on your files and browser. File sizes shown are measured from the actual output, but the site
-        can&apos;t promise that a particular size or quality can always be reached, or that a portal will accept a file.
+        Compression and conversion results depend on your files and browser. File sizes shown are measured from the actual output, but the
+        site can&apos;t promise that a particular size or quality can always be reached, or that a portal will accept a file.
       </p>
       <h2>External links</h2>
       <p>Links to official websites are provided for convenience. Their content is the responsibility of their owners.</p>

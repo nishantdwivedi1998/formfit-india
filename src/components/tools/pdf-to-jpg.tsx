@@ -87,14 +87,21 @@ export function PdfToJpgTool() {
     track(SLUG, "download_clicked");
   }
 
-  const reset = () => { controller.current?.abort(); clear(); setImages([]); setJobError(null); };
+  const reset = () => {
+    controller.current?.abort();
+    clear();
+    setImages([]);
+    setJobError(null);
+  };
 
   if (!item) {
     return (
       <div className="space-y-3">
         <Dropzone accept={PDF_KINDS} onFiles={add} disabled={checking} hint="One PDF, up to 100 MB" />
         {checking && <ProcessingStatus label="Reading PDF…" />}
-        {errors.map((e) => <ErrorState key={e} message={e} />)}
+        {errors.map((e) => (
+          <ErrorState key={e} message={e} />
+        ))}
       </div>
     );
   }
@@ -107,18 +114,32 @@ export function PdfToJpgTool() {
             <FileText className="size-5 shrink-0 text-primary" aria-hidden />
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">{item.file.name}</p>
-              <p className="text-xs text-muted-foreground">{item.pages ? item.pages + " pages" : "Unreadable"} · {formatBytes(item.file.size)}</p>
+              <p className="text-xs text-muted-foreground">
+                {item.pages ? item.pages + " pages" : "Unreadable"} · {formatBytes(item.file.size)}
+              </p>
             </div>
           </div>
           {item.error ? (
             <ErrorState message={item.error} onReset={reset} />
           ) : (
             <>
-              <Field label="Pages (optional)" htmlFor="jpg-pages" hint={"Leave empty for all " + item.pages + " pages, or enter e.g. 1-3, 5"}>
+              <Field
+                label="Pages (optional)"
+                htmlFor="jpg-pages"
+                hint={"Leave empty for all " + item.pages + " pages, or enter e.g. 1-3, 5"}
+              >
                 <Input id="jpg-pages" value={pages} onChange={(e) => setPages(e.target.value)} placeholder={"1-" + item.pages} />
               </Field>
               <Field label="Image format">
-                <ToggleGroup label="Image format" value={format} onChange={setFormat} options={[{ value: "jpeg", label: "JPG" }, { value: "png", label: "PNG" }]} />
+                <ToggleGroup
+                  label="Image format"
+                  value={format}
+                  onChange={setFormat}
+                  options={[
+                    { value: "jpeg", label: "JPG" },
+                    { value: "png", label: "PNG" },
+                  ]}
+                />
               </Field>
               {format === "jpeg" && (
                 <Field label={"Quality: " + quality + "%"}>
@@ -126,9 +147,23 @@ export function PdfToJpgTool() {
                 </Field>
               )}
               <Field label="Resolution" hint="150 DPI is fine for viewing and most uploads. Use 300 DPI for printing.">
-                <ToggleGroup label="Resolution" value={dpi} onChange={setDpi} options={[{ value: "72", label: "72 DPI" }, { value: "150", label: "150 DPI" }, { value: "200", label: "200 DPI" }, { value: "300", label: "300 DPI" }]} />
+                <ToggleGroup
+                  label="Resolution"
+                  value={dpi}
+                  onChange={setDpi}
+                  options={[
+                    { value: "72", label: "72 DPI" },
+                    { value: "150", label: "150 DPI" },
+                    { value: "200", label: "200 DPI" },
+                    { value: "300", label: "300 DPI" },
+                  ]}
+                />
               </Field>
-              {heavy && <Notice tone="warning">This is a large job and may need a lot of memory. On a phone, convert fewer pages at a time or use a lower resolution.</Notice>}
+              {heavy && (
+                <Notice tone="warning">
+                  This is a large job and may need a lot of memory. On a phone, convert fewer pages at a time or use a lower resolution.
+                </Notice>
+              )}
               <div className="flex flex-col gap-2 sm:flex-row">
                 {busy ? (
                   <Button size="lg" variant="outline" onClick={() => controller.current?.abort()}>
@@ -150,7 +185,12 @@ export function PdfToJpgTool() {
 
       <Panel title="Images">
         <div className="space-y-4">
-          {busy && <ProcessingStatus label={"Rendering page " + Math.min(progress.done + 1, progress.total) + " of " + progress.total + "…"} value={progress.total ? (progress.done / progress.total) * 100 : 0} />}
+          {busy && (
+            <ProcessingStatus
+              label={"Rendering page " + Math.min(progress.done + 1, progress.total) + " of " + progress.total + "…"}
+              value={progress.total ? (progress.done / progress.total) * 100 : 0}
+            />
+          )}
           {jobError && <ErrorState message={jobError} />}
           {images.length === 0 && !busy && !jobError && <p className="text-sm text-muted-foreground">Converted pages will appear here.</p>}
           {images.length > 0 && (
@@ -158,7 +198,9 @@ export function PdfToJpgTool() {
               {images.map((img) => (
                 <li key={img.page} className="flex items-center gap-3 p-2">
                   <Thumb blob={img.blob} alt={"Page " + img.page} />
-                  <span className="min-w-0 flex-1 truncate text-sm">Page {img.page} · {formatBytes(img.blob.size)}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm">
+                    Page {img.page} · {formatBytes(img.blob.size)}
+                  </span>
                   <DownloadButton blob={img.blob} filename={img.name} tool={SLUG} size="sm" label="Download" />
                 </li>
               ))}

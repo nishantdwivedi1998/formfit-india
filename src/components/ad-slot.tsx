@@ -11,7 +11,10 @@ export function AdSlot({ id, className }: { id: string; className?: string }) {
     <aside
       aria-label="Advertisement"
       data-ad-slot={id}
-      className={cn("my-10 flex min-h-[100px] items-center justify-center rounded-lg border border-dashed text-xs text-muted-foreground", className)}
+      className={cn(
+        "my-10 flex min-h-[100px] items-center justify-center rounded-lg border border-dashed text-xs text-muted-foreground",
+        className,
+      )}
     >
       Advertisement
     </aside>

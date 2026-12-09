@@ -9,7 +9,12 @@ export function allRoutes(): { path: string; priority: number; changeFrequency: 
     ...tools.map((t) => ({ path: toolHref(t.slug), priority: 0.9, changeFrequency: "monthly" as const })),
     { path: "/presets/", priority: 0.8, changeFrequency: "weekly" },
     { path: "/guides/", priority: 0.7, changeFrequency: "monthly" },
-    ...guides.map((g) => ({ path: "/guides/" + g.slug + "/", priority: 0.6, changeFrequency: "monthly" as const, lastModified: g.updated })),
+    ...guides.map((g) => ({
+      path: "/guides/" + g.slug + "/",
+      priority: 0.6,
+      changeFrequency: "monthly" as const,
+      lastModified: g.updated,
+    })),
     { path: "/faq/", priority: 0.5, changeFrequency: "monthly" },
     { path: "/about/", priority: 0.4, changeFrequency: "yearly" },
     { path: "/contact/", priority: 0.3, changeFrequency: "yearly" },

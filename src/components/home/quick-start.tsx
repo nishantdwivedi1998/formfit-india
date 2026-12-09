@@ -28,7 +28,11 @@ export function QuickStart() {
     if (!isImage && !isPdf) {
       setFiles([]);
       setKind(null);
-      setError(kinds.some((k) => k === null) ? "This file type is not supported. Use JPG, PNG, WebP or PDF." : "Please choose either images or PDFs, not both at once.");
+      setError(
+        kinds.some((k) => k === null)
+          ? "This file type is not supported. Use JPG, PNG, WebP or PDF."
+          : "Please choose either images or PDFs, not both at once.",
+      );
       return;
     }
     setFiles(list);
@@ -74,7 +78,15 @@ export function QuickStart() {
               <p className="truncate font-medium">{files.length === 1 ? files[0].name : files.length + " files selected"}</p>
               <p className="text-muted-foreground">{formatBytes(files.reduce((s, f) => s + f.size, 0))}</p>
             </div>
-            <Button variant="ghost" size="icon" aria-label="Clear selection" onClick={() => { setFiles([]); setKind(null); }}>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Clear selection"
+              onClick={() => {
+                setFiles([]);
+                setKind(null);
+              }}
+            >
               <X aria-hidden />
             </Button>
           </div>

@@ -15,7 +15,8 @@ export function parseRanges(input: string, pageCount: number): number[][] {
     const start = m[1] ? Number(m[1]) : 1;
     const end = m[2] ? (m[3] ? Number(m[3]) : pageCount) : start;
     if (start < 1 || end < 1) throw new RangeError("Page numbers start at 1.");
-    if (start > pageCount || end > pageCount) throw new RangeError("This PDF has only " + pageCount + " page" + (pageCount === 1 ? "" : "s") + ".");
+    if (start > pageCount || end > pageCount)
+      throw new RangeError("This PDF has only " + pageCount + " page" + (pageCount === 1 ? "" : "s") + ".");
     if (start > end) throw new RangeError("“" + part + "” goes backwards. Write it as " + end + "-" + start + ".");
     const group: number[] = [];
     for (let p = start; p <= end; p++) group.push(p - 1);

@@ -33,9 +33,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN" className={inter.variable}>
-      <head>
-        {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}
-      </head>
+      <head>{process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}</head>
       <body className="flex min-h-dvh flex-col font-sans">
         <Header />
         <main id="main" className="flex-1">

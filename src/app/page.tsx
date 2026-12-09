@@ -34,7 +34,11 @@ const reasons = [
   { icon: ShieldCheck, title: "Processed in your browser", text: "Files are handled on your device and never uploaded to our server." },
   { icon: Wrench, title: "Ten useful tools", text: "Photos, signatures, format conversion and everyday PDF jobs in one place." },
   { icon: MonitorSmartphone, title: "Mobile-friendly", text: "Large touch targets and layouts that fit small screens." },
-  { icon: ShieldCheck, title: "Privacy-conscious", text: "No file names or contents in analytics. Temporary data is cleared when you reset." },
+  {
+    icon: ShieldCheck,
+    title: "Privacy-conscious",
+    text: "No file names or contents in analytics. Temporary data is cleared when you reset.",
+  },
 ];
 
 export default function HomePage() {

@@ -37,11 +37,12 @@ export function PdfSplitTool() {
     setParts([]);
     let groups: number[][];
     try {
-      groups = mode === "every"
-        ? Array.from({ length: item.pages }, (_, i) => [i])
-        : mode === "selected"
-          ? [flattenRanges(parseRanges(ranges, item.pages))]
-          : parseRanges(ranges, item.pages);
+      groups =
+        mode === "every"
+          ? Array.from({ length: item.pages }, (_, i) => [i])
+          : mode === "selected"
+            ? [flattenRanges(parseRanges(ranges, item.pages))]
+            : parseRanges(ranges, item.pages);
     } catch (err) {
       setJobError(err instanceof RangeError ? err.message : toUserMessage(err));
       return;
@@ -56,7 +57,8 @@ export function PdfSplitTool() {
       for (const g of groups) {
         const bytes = await extractPages(doc, g);
         const label = mode === "selected" ? g.length + " selected page" + (g.length > 1 ? "s" : "") : describeGroup(g);
-        const suffix = mode === "selected" ? "selected" : g.length === 1 ? "page-" + (g[0] + 1) : "pages-" + (g[0] + 1) + "-" + (g[g.length - 1] + 1);
+        const suffix =
+          mode === "selected" ? "selected" : g.length === 1 ? "page-" + (g[0] + 1) : "pages-" + (g[0] + 1) + "-" + (g[g.length - 1] + 1);
         out.push({ name: base + "-" + suffix + ".pdf", blob: new Blob([bytes as BlobPart], { type: "application/pdf" }), label });
       }
       setParts(out);
@@ -80,12 +82,18 @@ export function PdfSplitTool() {
       <div className="space-y-3">
         <Dropzone accept={PDF_KINDS} onFiles={add} disabled={checking} hint="One PDF, up to 100 MB" />
         {checking && <ProcessingStatus label="Reading PDF…" />}
-        {errors.map((e) => <ErrorState key={e} message={e} />)}
+        {errors.map((e) => (
+          <ErrorState key={e} message={e} />
+        ))}
       </div>
     );
   }
 
-  const reset = () => { clear(); setParts([]); setJobError(null); };
+  const reset = () => {
+    clear();
+    setParts([]);
+    setJobError(null);
+  };
 
   return (
     <Panel>
@@ -94,7 +102,9 @@ export function PdfSplitTool() {
           <FileText className="size-5 shrink-0 text-primary" aria-hidden />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{item.file.name}</p>
-            <p className="text-xs text-muted-foreground" data-testid="page-count">{item.pages ? item.pages + " pages" : "Unreadable"} · {formatBytes(item.file.size)}</p>
+            <p className="text-xs text-muted-foreground" data-testid="page-count">
+              {item.pages ? item.pages + " pages" : "Unreadable"} · {formatBytes(item.file.size)}
+            </p>
           </div>
         </div>
         {item.error ? (
@@ -105,7 +115,10 @@ export function PdfSplitTool() {
               <ToggleGroup
                 label="Split mode"
                 value={mode}
-                onChange={(m) => { setMode(m); setParts([]); }}
+                onChange={(m) => {
+                  setMode(m);
+                  setParts([]);
+                }}
                 options={[
                   { value: "selected", label: "Selected pages → one PDF" },
                   { value: "ranges", label: "Each range → separate PDF" },
@@ -136,7 +149,9 @@ export function PdfSplitTool() {
             <ul className="divide-y rounded-lg border" data-testid="split-results">
               {parts.map((p) => (
                 <li key={p.name} className="flex items-center justify-between gap-3 p-3 text-sm">
-                  <span className="min-w-0 truncate">{p.label} · {formatBytes(p.blob.size)}</span>
+                  <span className="min-w-0 truncate">
+                    {p.label} · {formatBytes(p.blob.size)}
+                  </span>
                   <DownloadButton blob={p.blob} filename={p.name} tool={SLUG} size="sm" label="Download" />
                 </li>
               ))}

@@ -12,8 +12,18 @@ export const metadata = pageMetadata({
 
 export default function ToolsIndexPage() {
   const groups = [
-    { id: "image-tools", title: "Image tools", intro: "For photographs, signatures and scanned images.", items: tools.filter((t) => t.category === "image") },
-    { id: "pdf-tools", title: "PDF tools", intro: "For certificates, mark sheets and other documents.", items: tools.filter((t) => t.category === "pdf") },
+    {
+      id: "image-tools",
+      title: "Image tools",
+      intro: "For photographs, signatures and scanned images.",
+      items: tools.filter((t) => t.category === "image"),
+    },
+    {
+      id: "pdf-tools",
+      title: "PDF tools",
+      intro: "For certificates, mark sheets and other documents.",
+      items: tools.filter((t) => t.category === "pdf"),
+    },
   ];
   return (
     <Container className="py-12">

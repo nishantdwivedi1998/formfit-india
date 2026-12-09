@@ -38,12 +38,7 @@ const AccordionContent = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Content
-    ref={ref}
-    forceMount
-    className="overflow-hidden text-sm text-slate-700 data-[state=closed]:hidden"
-    {...props}
-  >
+  <AccordionPrimitive.Content ref={ref} forceMount className="overflow-hidden text-sm text-slate-700 data-[state=closed]:hidden" {...props}>
     <div className={cn("pb-4 leading-6", className)}>{children}</div>
   </AccordionPrimitive.Content>
 ));

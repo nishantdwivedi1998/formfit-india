@@ -34,7 +34,14 @@ export function get2d(canvas: AnyCanvas): Ctx2D {
  * Downscaling in one big step looks jagged, so halve repeatedly until we're
  * within 2x of the target, then do the final draw.
  */
-function stepDown(source: CanvasImageSource, sw: number, sh: number, tw: number, th: number, crop: Rect): { src: CanvasImageSource; rect: Rect } {
+function stepDown(
+  source: CanvasImageSource,
+  sw: number,
+  sh: number,
+  tw: number,
+  th: number,
+  crop: Rect,
+): { src: CanvasImageSource; rect: Rect } {
   let src: CanvasImageSource = source;
   let rect = crop;
   let w = sw;
@@ -71,7 +78,12 @@ export function drawImageTo(source: CanvasImageSource & { width: number; height:
   let dest: Rect = { x: 0, y: 0, width: out.width, height: out.height };
   if (opts.fit === "contain") {
     const s = Math.min(out.width / content.width, out.height / content.height);
-    dest = { width: content.width * s, height: content.height * s, x: (out.width - content.width * s) / 2, y: (out.height - content.height * s) / 2 };
+    dest = {
+      width: content.width * s,
+      height: content.height * s,
+      x: (out.width - content.width * s) / 2,
+      y: (out.height - content.height * s) / 2,
+    };
   }
   const drawW = swapped ? dest.height : dest.width;
   const drawH = swapped ? dest.width : dest.height;

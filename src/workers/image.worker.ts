@@ -4,8 +4,7 @@ import { compressToTarget, renderImage, type RenderJob, type TargetJob } from "@
 import { toUserMessage } from "@/lib/validation/file";
 
 type Request =
-  | { id: number; type: "render"; bitmap: ImageBitmap; job: RenderJob }
-  | { id: number; type: "target"; bitmap: ImageBitmap; job: TargetJob };
+  { id: number; type: "render"; bitmap: ImageBitmap; job: RenderJob } | { id: number; type: "target"; bitmap: ImageBitmap; job: TargetJob };
 
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
 

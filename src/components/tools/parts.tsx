@@ -28,12 +28,26 @@ export function Field({ label, htmlFor, hint, children }: { label: string; htmlF
   );
 }
 
-export function FileFacts({ name, size, width, height, type }: { name: string; size: number; width?: number; height?: number; type?: string }) {
+export function FileFacts({
+  name,
+  size,
+  width,
+  height,
+  type,
+}: {
+  name: string;
+  size: number;
+  width?: number;
+  height?: number;
+  type?: string;
+}) {
   return (
     <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
       <div className="col-span-2 min-w-0 sm:col-span-1">
         <dt className="text-muted-foreground">File</dt>
-        <dd className="truncate font-medium" title={name}>{name}</dd>
+        <dd className="truncate font-medium" title={name}>
+          {name}
+        </dd>
       </div>
       <div>
         <dt className="text-muted-foreground">Size</dt>
@@ -42,7 +56,9 @@ export function FileFacts({ name, size, width, height, type }: { name: string; s
       {width !== undefined && height !== undefined && (
         <div>
           <dt className="text-muted-foreground">Dimensions</dt>
-          <dd className="font-medium">{width} × {height} px</dd>
+          <dd className="font-medium">
+            {width} × {height} px
+          </dd>
         </div>
       )}
       {type && (
@@ -82,7 +98,10 @@ export function ProcessingStatus({ label, value }: { label: string; value?: numb
 
 export function ErrorState({ message, onReset }: { message: string; onReset?: () => void }) {
   return (
-    <div role="alert" className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900 sm:flex-row sm:items-center sm:justify-between">
+    <div
+      role="alert"
+      className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900 sm:flex-row sm:items-center sm:justify-between"
+    >
       <p className="flex gap-2">
         <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
         <span>
@@ -117,7 +136,21 @@ export function Notice({ tone, children }: { tone: "success" | "warning" | "info
   );
 }
 
-export function DownloadButton({ blob, filename, tool, label = "Download", className, size }: { blob: Blob; filename: string; tool: string; label?: string; className?: string; size?: "default" | "lg" | "sm" }) {
+export function DownloadButton({
+  blob,
+  filename,
+  tool,
+  label = "Download",
+  className,
+  size,
+}: {
+  blob: Blob;
+  filename: string;
+  tool: string;
+  label?: string;
+  className?: string;
+  size?: "default" | "lg" | "sm";
+}) {
   return (
     <Button
       className={className}
@@ -142,7 +175,9 @@ export function SizeComparison({ before, after }: { before: number; after: numbe
       </div>
       <div className="rounded-lg bg-muted p-3">
         <dt className="text-muted-foreground">Output</dt>
-        <dd className="mt-1 text-base font-semibold" data-testid="output-size">{formatBytes(after)}</dd>
+        <dd className="mt-1 text-base font-semibold" data-testid="output-size">
+          {formatBytes(after)}
+        </dd>
       </div>
       <div className="rounded-lg bg-muted p-3">
         <dt className="text-muted-foreground">{diff >= 0 ? "Smaller by" : "Larger by"}</dt>
@@ -202,13 +237,21 @@ export function BackgroundPicker({ value, onChange, reason }: { value: string; o
             type="button"
             aria-pressed={value === s.color}
             onClick={() => onChange(s.color)}
-            className={cn("flex h-9 items-center gap-2 rounded-md border bg-white px-2 text-sm", value === s.color && "ring-2 ring-primary")}
+            className={cn(
+              "flex h-9 items-center gap-2 rounded-md border bg-white px-2 text-sm",
+              value === s.color && "ring-2 ring-primary",
+            )}
           >
             <span className="size-5 rounded border" style={{ background: s.color }} aria-hidden /> {s.name}
           </button>
         ))}
         <label className="flex h-9 items-center gap-2 rounded-md border bg-white px-2 text-sm">
-          <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="size-6 cursor-pointer border-0 bg-transparent p-0" />
+          <input
+            type="color"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            className="size-6 cursor-pointer border-0 bg-transparent p-0"
+          />
           Custom
         </label>
       </div>

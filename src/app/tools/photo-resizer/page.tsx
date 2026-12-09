@@ -4,14 +4,24 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "Photo Resizer – Resize Image to Pixels or Percentage",
-  description: "Resize a photo to exact width and height in pixels, by percentage, or to square, 4:3, 3:2 and 16:9 without stretching. Free and in your browser.",
+  description:
+    "Resize a photo to exact width and height in pixels, by percentage, or to square, 4:3, 3:2 and 16:9 without stretching. Free and in your browser.",
   path: "/tools/photo-resizer/",
 });
 
 const faq = [
-  { q: "Will resizing stretch my photo?", a: "No. With “Maintain aspect ratio” on (the default) the other side is calculated for you. Choosing a ratio like Square crops the centre instead of stretching. Only turning the aspect lock off stretches the image." },
-  { q: "Can I make a photo bigger?", a: "Yes, up to 200% or by typing larger dimensions, but enlarging cannot add detail, so the result may look soft." },
-  { q: "Does resizing reduce file size?", a: "Usually, yes. Fewer pixels means less data. For a specific KB limit, use the Exact KB tool after resizing, or enter the dimensions there directly." },
+  {
+    q: "Will resizing stretch my photo?",
+    a: "No. With “Maintain aspect ratio” on (the default) the other side is calculated for you. Choosing a ratio like Square crops the centre instead of stretching. Only turning the aspect lock off stretches the image.",
+  },
+  {
+    q: "Can I make a photo bigger?",
+    a: "Yes, up to 200% or by typing larger dimensions, but enlarging cannot add detail, so the result may look soft.",
+  },
+  {
+    q: "Does resizing reduce file size?",
+    a: "Usually, yes. Fewer pixels means less data. For a specific KB limit, use the Exact KB tool after resizing, or enter the dimensions there directly.",
+  },
 ];
 
 export default function Page() {

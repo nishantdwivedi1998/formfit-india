@@ -49,9 +49,10 @@ export function placeImage(image: Size, page: Size, layout: PdfLayout): Rect {
   if (layout.fit === "fill") r = coverRect(image, box);
   else if (layout.fit === "actual") {
     const natural = { width: (image.width * 72) / 96, height: (image.height * 72) / 96 };
-    r = natural.width <= box.width && natural.height <= box.height
-      ? { x: (box.width - natural.width) / 2, y: (box.height - natural.height) / 2, ...natural }
-      : containRect(image, box);
+    r =
+      natural.width <= box.width && natural.height <= box.height
+        ? { x: (box.width - natural.width) / 2, y: (box.height - natural.height) / 2, ...natural }
+        : containRect(image, box);
   } else r = containRect(image, box);
   return { x: r.x + m, y: r.y + m, width: r.width, height: r.height };
 }

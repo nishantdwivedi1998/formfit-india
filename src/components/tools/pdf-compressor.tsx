@@ -65,14 +65,21 @@ export function PdfCompressorTool() {
     }
   }
 
-  const reset = () => { controller.current?.abort(); clear(); setOutput(null); setJobError(null); };
+  const reset = () => {
+    controller.current?.abort();
+    clear();
+    setOutput(null);
+    setJobError(null);
+  };
 
   if (!item) {
     return (
       <div className="space-y-3">
         <Dropzone accept={PDF_KINDS} onFiles={add} disabled={checking} hint="One PDF, up to 100 MB" />
         {checking && <ProcessingStatus label="Reading PDF…" />}
-        {errors.map((e) => <ErrorState key={e} message={e} />)}
+        {errors.map((e) => (
+          <ErrorState key={e} message={e} />
+        ))}
       </div>
     );
   }
@@ -88,7 +95,9 @@ export function PdfCompressorTool() {
             <FileText className="size-5 shrink-0 text-primary" aria-hidden />
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">{item.file.name}</p>
-              <p className="text-xs text-muted-foreground">{item.pages ? item.pages + " pages" : "Unreadable"} · {formatBytes(item.file.size)}</p>
+              <p className="text-xs text-muted-foreground">
+                {item.pages ? item.pages + " pages" : "Unreadable"} · {formatBytes(item.file.size)}
+              </p>
             </div>
           </div>
           {item.error ? (
@@ -99,21 +108,37 @@ export function PdfCompressorTool() {
                 <ToggleGroup
                   label="Compression method"
                   value={method}
-                  onChange={(m) => { setMethod(m); setOutput(null); }}
-                  options={[{ value: "lossless", label: "Lossless clean-up" }, { value: "images", label: "Rebuild as images" }]}
+                  onChange={(m) => {
+                    setMethod(m);
+                    setOutput(null);
+                  }}
+                  options={[
+                    { value: "lossless", label: "Lossless clean-up" },
+                    { value: "images", label: "Rebuild as images" },
+                  ]}
                 />
               </Field>
               {method === "lossless" ? (
                 <Notice tone="info">
-                  Keeps text, quality and layout exactly as they are, and removes unused data. Savings are often small. Bookmarks and fillable form fields may not be kept.
+                  Keeps text, quality and layout exactly as they are, and removes unused data. Savings are often small. Bookmarks and
+                  fillable form fields may not be kept.
                 </Notice>
               ) : (
                 <>
                   <Notice tone="warning">
-                    Each page is re-rendered as a JPEG image. Best for scanned documents and photos. Text will no longer be selectable or searchable, and fine print may look softer. Check the result before you use it.
+                    Each page is re-rendered as a JPEG image. Best for scanned documents and photos. Text will no longer be selectable or
+                    searchable, and fine print may look softer. Check the result before you use it.
                   </Notice>
                   <Field label="Strength">
-                    <ToggleGroup label="Compression strength" value={level} onChange={(l) => { setLevel(l); setOutput(null); }} options={(Object.keys(levels) as Level[]).map((k) => ({ value: k, label: levels[k].label }))} />
+                    <ToggleGroup
+                      label="Compression strength"
+                      value={level}
+                      onChange={(l) => {
+                        setLevel(l);
+                        setOutput(null);
+                      }}
+                      options={(Object.keys(levels) as Level[]).map((k) => ({ value: k, label: levels[k].label }))}
+                    />
                   </Field>
                 </>
               )}
@@ -147,12 +172,21 @@ export function PdfCompressorTool() {
                 <Notice tone="success">The PDF is {formatBytes(saved)} smaller.</Notice>
               ) : (
                 <Notice tone="warning">
-                  {saved > 0 ? "Only a small saving was possible." : "This PDF could not be made smaller with this method."}{" "}
-                  It is probably already compressed or contains mostly text and vector graphics.
-                  {method === "lossless" ? " For scanned documents, try “Rebuild as images”." : " Keep your original file if the saving isn't worth it."}
+                  {saved > 0 ? "Only a small saving was possible." : "This PDF could not be made smaller with this method."} It is probably
+                  already compressed or contains mostly text and vector graphics.
+                  {method === "lossless"
+                    ? " For scanned documents, try “Rebuild as images”."
+                    : " Keep your original file if the saving isn't worth it."}
                 </Notice>
               )}
-              {saved > 0 && <DownloadButton blob={output} filename={stripExtension(item.file.name) + "-compressed.pdf"} tool={SLUG} label="Download compressed PDF" />}
+              {saved > 0 && (
+                <DownloadButton
+                  blob={output}
+                  filename={stripExtension(item.file.name) + "-compressed.pdf"}
+                  tool={SLUG}
+                  label="Download compressed PDF"
+                />
+              )}
             </>
           )}
         </div>

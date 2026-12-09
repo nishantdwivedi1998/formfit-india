@@ -27,7 +27,9 @@ export function ToolPage({ slug, title, intro, children, steps, about, faq }: To
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-1">
           <li>
-            <Link href="/" className="hover:text-primary hover:underline">Home</Link>
+            <Link href="/" className="hover:text-primary hover:underline">
+              Home
+            </Link>
           </li>
           <ChevronRight className="size-3.5" aria-hidden />
           <li>
@@ -36,7 +38,9 @@ export function ToolPage({ slug, title, intro, children, steps, about, faq }: To
             </Link>
           </li>
           <ChevronRight className="size-3.5" aria-hidden />
-          <li aria-current="page" className="text-slate-700">{tool.shortName}</li>
+          <li aria-current="page" className="text-slate-700">
+            {tool.shortName}
+          </li>
         </ol>
       </nav>
 
@@ -52,7 +56,9 @@ export function ToolPage({ slug, title, intro, children, steps, about, faq }: To
 
       <div className="mt-14 grid gap-10 lg:grid-cols-[2fr_1fr]">
         <section aria-labelledby="how-title">
-          <h2 id="how-title" className="text-2xl font-semibold tracking-tight">How to use it</h2>
+          <h2 id="how-title" className="text-2xl font-semibold tracking-tight">
+            How to use it
+          </h2>
           <ol className="mt-4 list-decimal space-y-2 pl-6 leading-7 text-slate-700">
             {steps.map((s) => (
               <li key={s}>{s}</li>
@@ -61,7 +67,9 @@ export function ToolPage({ slug, title, intro, children, steps, about, faq }: To
           {about && <div className="prose-content mt-6">{about}</div>}
         </section>
         <aside aria-labelledby="related-title">
-          <h2 id="related-title" className="text-lg font-semibold">Related tools</h2>
+          <h2 id="related-title" className="text-lg font-semibold">
+            Related tools
+          </h2>
           <ul className="mt-4 grid gap-3">
             {tool.related.map((r) => (
               <li key={r}>

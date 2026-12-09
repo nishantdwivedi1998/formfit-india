@@ -15,8 +15,6 @@ export function formatInfo(id: OutputFormat) {
 /** Some browsers silently fall back to PNG for formats they can't encode. */
 export function assertEncodedAs(blob: Blob, format: OutputFormat) {
   if (blob.type !== formatInfo(format).mime) {
-    throw new UserFacingError(
-      "Your browser can't create " + formatInfo(format).label + " files. Please choose a different output format.",
-    );
+    throw new UserFacingError("Your browser can't create " + formatInfo(format).label + " files. Please choose a different output format.");
   }
 }

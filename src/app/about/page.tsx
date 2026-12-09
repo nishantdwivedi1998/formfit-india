@@ -13,12 +13,12 @@ export default function AboutPage() {
   return (
     <LegalPage title="About FormFit India" intro={siteConfig.tagline}>
       <p>
-        Almost every online application in India asks for a photo, a signature and a few documents, each with its own pixel size, KB
-        limit and format. Getting a phone photo down to “20–50 KB, 200 × 230 pixels” shouldn&apos;t need desktop software or an app full of ads.
+        Almost every online application in India asks for a photo, a signature and a few documents, each with its own pixel size, KB limit
+        and format. Getting a phone photo down to “20–50 KB, 200 × 230 pixels” shouldn&apos;t need desktop software or an app full of ads.
       </p>
       <p>
-        FormFit India is a small set of free tools built for exactly that job: resize and compress photos, prepare signatures, convert
-        image formats, and merge, split, compress or convert PDFs.
+        FormFit India is a small set of free tools built for exactly that job: resize and compress photos, prepare signatures, convert image
+        formats, and merge, split, compress or convert PDFs.
       </p>
       <h2>How it works</h2>
       <p>
@@ -34,8 +34,11 @@ export default function AboutPage() {
       </ul>
       <h2>Open source</h2>
       <p>
-        The source code is public on <a href={siteConfig.githubUrl} rel="noopener noreferrer">GitHub</a>. If something doesn&apos;t work, please{" "}
-        <Link href="/contact/">get in touch</Link>.
+        The source code is public on{" "}
+        <a href={siteConfig.githubUrl} rel="noopener noreferrer">
+          GitHub
+        </a>
+        . If something doesn&apos;t work, please <Link href="/contact/">get in touch</Link>.
       </p>
     </LegalPage>
   );

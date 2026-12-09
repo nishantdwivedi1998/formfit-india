@@ -9,7 +9,15 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import {
-  BackgroundPicker, DownloadButton, ErrorState, Field, FileFacts, ImagePreview, Panel, ProcessingStatus, ToggleGroup,
+  BackgroundPicker,
+  DownloadButton,
+  ErrorState,
+  Field,
+  FileFacts,
+  ImagePreview,
+  Panel,
+  ProcessingStatus,
+  ToggleGroup,
 } from "@/components/tools/parts";
 import { useImageInput } from "@/hooks/use-image-input";
 import { runRender } from "@/lib/image/run";
@@ -58,11 +66,13 @@ export function PhotoResizerTool() {
   // When the aspect is locked, typing one side fills in the other.
   function onWidth(v: string) {
     setWidth(v);
-    if ((keepAspect || aspect !== "original") && crop && Number(v) > 0) setHeight(String(Math.round((Number(v) * crop.height) / crop.width)));
+    if ((keepAspect || aspect !== "original") && crop && Number(v) > 0)
+      setHeight(String(Math.round((Number(v) * crop.height) / crop.width)));
   }
   function onHeight(v: string) {
     setHeight(v);
-    if ((keepAspect || aspect !== "original") && crop && Number(v) > 0) setWidth(String(Math.round((Number(v) * crop.width) / crop.height)));
+    if ((keepAspect || aspect !== "original") && crop && Number(v) > 0)
+      setWidth(String(Math.round((Number(v) * crop.width) / crop.height)));
   }
 
   useEffect(() => {
@@ -140,17 +150,41 @@ export function PhotoResizerTool() {
           </Field>
 
           <Field label="Resize by">
-            <ToggleGroup label="Resize by" value={mode} onChange={setMode} options={[{ value: "pixels", label: "Pixels" }, { value: "percent", label: "Percentage" }]} />
+            <ToggleGroup
+              label="Resize by"
+              value={mode}
+              onChange={setMode}
+              options={[
+                { value: "pixels", label: "Pixels" },
+                { value: "percent", label: "Percentage" },
+              ]}
+            />
           </Field>
 
           {mode === "pixels" ? (
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Width (px)" htmlFor="rs-w">
-                  <Input id="rs-w" type="number" inputMode="numeric" min={1} placeholder={String(crop?.width)} value={width} onChange={(e) => onWidth(e.target.value)} />
+                  <Input
+                    id="rs-w"
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    placeholder={String(crop?.width)}
+                    value={width}
+                    onChange={(e) => onWidth(e.target.value)}
+                  />
                 </Field>
                 <Field label="Height (px)" htmlFor="rs-h">
-                  <Input id="rs-h" type="number" inputMode="numeric" min={1} placeholder={String(crop?.height)} value={height} onChange={(e) => onHeight(e.target.value)} />
+                  <Input
+                    id="rs-h"
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    placeholder={String(crop?.height)}
+                    value={height}
+                    onChange={(e) => onHeight(e.target.value)}
+                  />
                 </Field>
               </div>
               {aspect === "original" && (
@@ -159,7 +193,9 @@ export function PhotoResizerTool() {
                   <Label htmlFor="rs-aspect">Maintain aspect ratio</Label>
                 </div>
               )}
-              {!keepAspect && aspect === "original" && <p className="text-xs text-amber-800">Aspect ratio is off, so the photo will be stretched to exactly these dimensions.</p>}
+              {!keepAspect && aspect === "original" && (
+                <p className="text-xs text-amber-800">Aspect ratio is off, so the photo will be stretched to exactly these dimensions.</p>
+              )}
             </div>
           ) : (
             <Field label={"Scale: " + percent + "%"}>
@@ -172,11 +208,22 @@ export function PhotoResizerTool() {
               label="Output format"
               value={format}
               onChange={setFormat}
-              options={[{ value: "original", label: "Same as original" }, { value: "jpeg", label: "JPG" }, { value: "png", label: "PNG" }, { value: "webp", label: "WebP" }]}
+              options={[
+                { value: "original", label: "Same as original" },
+                { value: "jpeg", label: "JPG" },
+                { value: "png", label: "PNG" },
+                { value: "webp", label: "WebP" },
+              ]}
             />
           </Field>
 
-          {needsBackground && <BackgroundPicker value={background} onChange={setBackground} reason="JPG doesn't support transparency. Choose the colour for transparent areas." />}
+          {needsBackground && (
+            <BackgroundPicker
+              value={background}
+              onChange={setBackground}
+              reason="JPG doesn't support transparency. Choose the colour for transparent areas."
+            />
+          )}
 
           <Button variant="outline" onClick={startOver}>
             <RotateCcw aria-hidden /> Reset and start again
@@ -189,14 +236,22 @@ export function PhotoResizerTool() {
           <ImagePreview blob={output} alt="Resized photo preview" />
           {outSize && (
             <p className="text-sm" data-testid="output-dimensions">
-              New size: <strong>{outSize.width} × {outSize.height} px</strong>
+              New size:{" "}
+              <strong>
+                {outSize.width} × {outSize.height} px
+              </strong>
               {output && !busy && <> · {formatBytes(output.size)}</>}
             </p>
           )}
           {busy && <ProcessingStatus label="Resizing…" />}
           {jobError && <ErrorState message={jobError} />}
           {output && !busy && outSize && (
-            <DownloadButton blob={output} filename={stripExtension(image.file.name) + "-" + outSize.width + "x" + outSize.height + info.ext} tool={SLUG} className="w-full sm:w-auto" />
+            <DownloadButton
+              blob={output}
+              filename={stripExtension(image.file.name) + "-" + outSize.width + "x" + outSize.height + info.ext}
+              tool={SLUG}
+              className="w-full sm:w-auto"
+            />
           )}
         </div>
       </Panel>

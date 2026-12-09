@@ -52,7 +52,9 @@ export function BatchList({
         <li key={item.id} className="flex flex-wrap items-center gap-3 p-3 sm:flex-nowrap">
           {item.thumb}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium" title={item.name}>{item.name}</p>
+            <p className="truncate text-sm font-medium" title={item.name}>
+              {item.name}
+            </p>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <StatusIcon status={item.status} />
               <span>{statusText[item.status]}</span>
@@ -75,7 +77,13 @@ export function BatchList({
                 <RotateCw aria-hidden /> Retry
               </Button>
             )}
-            <Button size="icon" variant="ghost" aria-label={"Remove " + item.name} disabled={busy && item.status === "processing"} onClick={() => onRemove(item.id)}>
+            <Button
+              size="icon"
+              variant="ghost"
+              aria-label={"Remove " + item.name}
+              disabled={busy && item.status === "processing"}
+              onClick={() => onRemove(item.id)}
+            >
               <Trash2 aria-hidden />
             </Button>
           </div>

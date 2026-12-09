@@ -18,8 +18,8 @@ export function Footer() {
           </div>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">{siteConfig.tagline}</p>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Files are processed in your browser. FormFit India is an independent project and is not affiliated with any
-            government body, exam board or university.
+            Files are processed in your browser. FormFit India is an independent project and is not affiliated with any government body,
+            exam board or university.
           </p>
         </div>
         <FooterColumn title="Image tools" links={imageTools.map((t) => ({ href: toolHref(t.slug), label: t.shortName }))} />
@@ -28,10 +28,10 @@ export function Footer() {
       </Container>
       <div className="border-t">
         <Container className="flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {siteConfig.name}</p>
           <p>
-            Always check the latest instructions on the official application portal before you upload.
+            © {new Date().getFullYear()} {siteConfig.name}
           </p>
+          <p>Always check the latest instructions on the official application portal before you upload.</p>
         </Container>
       </div>
     </footer>
