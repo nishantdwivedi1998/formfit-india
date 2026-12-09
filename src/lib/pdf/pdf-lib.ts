@@ -2,8 +2,9 @@ import { PDFDocument } from "pdf-lib";
 import { UserFacingError } from "@/lib/validation/file";
 
 export async function loadPdf(data: ArrayBuffer | Uint8Array): Promise<PDFDocument> {
+  let doc: PDFDocument;
   try {
-    return await PDFDocument.load(data, { updateMetadata: false });
+    doc = await PDFDocument.load(data, { updateMetadata: false });
   } catch (err) {
     const name = (err as Error)?.name ?? "";
     const message = (err as Error)?.message ?? "";
@@ -12,6 +13,15 @@ export async function loadPdf(data: ArrayBuffer | Uint8Array): Promise<PDFDocume
     }
     throw new UserFacingError("This PDF could not be read. It may be damaged or not a real PDF.");
   }
+  // pdf-lib is lenient and will "open" junk as an empty document
+  let pages = 0;
+  try {
+    pages = doc.getPageCount();
+  } catch {
+    // no usable page tree
+  }
+  if (pages === 0) throw new UserFacingError("This PDF could not be read. It may be damaged or not a real PDF.");
+  return doc;
 }
 
 export async function pageCountOf(file: Blob): Promise<number> {
